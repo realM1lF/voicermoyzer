@@ -18,8 +18,17 @@ export type MixerMode = 'mix' | 'record'
 export type MixerHandle = {
   detach: () => void
   setMode: (next: MixerMode) => void
+  setBedGain: (gain: number) => void
+  setVoiceGain: (gain: number) => void
   addTake: (take: TakeRef) => Promise<void>
   stopTakes: () => void
+}
+
+export const MIX_GAIN_MAX = 2
+
+export function clampMixGain(value: number): number {
+  if (!Number.isFinite(value)) return 1
+  return Math.min(MIX_GAIN_MAX, Math.max(0, value))
 }
 
 type LoadedTake = TakeRef & { buf: AudioBuffer }
@@ -123,6 +132,17 @@ export async function attachMixer(
   limiter.release.value = 0.1
   limiter.connect(ctx.destination)
 
+  const bedBus = ctx.createGain()
+  bedBus.gain.value = 1
+  bedBus.connect(ctx.destination)
+  const voiceBus = ctx.createGain()
+  voiceBus.gain.value = 1
+  voiceBus.connect(limiter)
+
+  const setBus = (node: GainNode, gain: number) => {
+    node.gain.setTargetAtTime(clampMixGain(gain), ctx.currentTime, 0.02)
+  }
+
   const stopTakes = () => {
     for (const node of nodes) {
       try {
@@ -186,7 +206,7 @@ export async function attachMixer(
     stopTakes()
     const vt = video.currentTime
     const now = ctx.currentTime
-    playSlice(beds, vt, beds.duration, now, vt, 1)
+    playSlice(beds, vt, beds.duration, now, vt, 1, undefined, bedBus)
     if (mode === 'record') {
       return
     }
@@ -214,7 +234,7 @@ export async function attachMixer(
       const when = offset >= 0 ? now + offset : now
       const bufOff = offset >= 0 ? 0 : -offset
       const end = take.start + take.buf.duration
-      playSlice(take.buf, take.start + bufOff, end, when, bufOff, take.gain, take.bands, limiter)
+      playSlice(take.buf, take.start + bufOff, end, when, bufOff, take.gain, take.bands, voiceBus)
     }
   }
 
@@ -238,6 +258,12 @@ export async function attachMixer(
       mode = next
       stopTakes()
       if (!video.paused) schedule()
+    },
+    setBedGain(gain) {
+      setBus(bedBus, gain)
+    },
+    setVoiceGain(gain) {
+      setBus(voiceBus, gain)
     },
     async addTake(take) {
       const next = { ...take, buf: await decodeUrl(ctx, take.url) }

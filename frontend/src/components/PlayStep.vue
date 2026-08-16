@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { audioUrl, downloadExport, videoUrl } from '../api'
 import { t } from '../i18n/ui'
 import { mixerBeds, mixerSpeakers, mixerTakes } from '../lib/mixProject'
-import { attachMixer } from '../lib/mixer'
+import { attachMixer, clampMixGain, type MixerHandle } from '../lib/mixer'
 import { timecode } from '../lib/timecode'
 import type { Project } from '../types'
 import Filmstrip from './Filmstrip.vue'
@@ -23,7 +23,13 @@ const playing = ref(false)
 const ready = ref(false)
 const exporting = ref(false)
 const err = ref('')
+const bedGain = ref(1)
+const voiceGain = ref(1)
+let mixer: MixerHandle | null = null
 let detach: (() => void) | null = null
+
+const bedPct = computed(() => Math.round(bedGain.value * 100))
+const voicePct = computed(() => Math.round(voiceGain.value * 100))
 
 const trimmed = computed(() => Math.max(0, props.project.outSec - props.project.inSec))
 
@@ -46,12 +52,14 @@ onMounted(async () => {
     return
   }
   try {
-    const mixer = await attachMixer(el, {
+    mixer = await attachMixer(el, {
       bedsUrl: mixerBeds(props.project),
       speakers: mixerSpeakers(props.project),
       takes: mixerTakes(props.project),
       keepOriginal: false,
     })
+    mixer.setBedGain(bedGain.value)
+    mixer.setVoiceGain(voiceGain.value)
     detach = mixer.detach
     ready.value = true
   } catch (error) {
@@ -61,7 +69,20 @@ onMounted(async () => {
 
 onUnmounted(() => {
   detach?.()
+  mixer = null
 })
+
+function setBed(event: Event) {
+  const next = clampMixGain(Number((event.target as HTMLInputElement).value) / 100)
+  bedGain.value = next
+  mixer?.setBedGain(next)
+}
+
+function setVoice(event: Event) {
+  const next = clampMixGain(Number((event.target as HTMLInputElement).value) / 100)
+  voiceGain.value = next
+  mixer?.setVoiceGain(next)
+}
 
 function seek(sec: number) {
   if (video.value) video.value.currentTime = sec
@@ -92,7 +113,10 @@ async function saveClip() {
   exporting.value = true
   err.value = ''
   try {
-    await downloadExport(props.project.id, props.project.name)
+    await downloadExport(props.project.id, props.project.name, {
+      bedGain: bedGain.value,
+      voiceGain: voiceGain.value,
+    })
   } catch (error) {
     err.value = error instanceof Error ? error.message : t('exportFailed')
   } finally {
@@ -129,6 +153,36 @@ async function saveClip() {
         :audio-src="audioUrl(project.id)"
         @seek="seek"
       />
+      <div v-if="ready" class="faders">
+        <label class="fader">
+          <span>{{ t('mixBed') }}</span>
+          <input
+            type="range"
+            min="0"
+            max="200"
+            step="1"
+            :value="bedPct"
+            :disabled="exporting"
+            :aria-valuetext="`${bedPct}`"
+            @input="setBed"
+          />
+          <b>{{ bedPct }}</b>
+        </label>
+        <label class="fader">
+          <span>{{ t('mixVoice') }}</span>
+          <input
+            type="range"
+            min="0"
+            max="200"
+            step="1"
+            :value="voicePct"
+            :disabled="exporting"
+            :aria-valuetext="`${voicePct}`"
+            @input="setVoice"
+          />
+          <b>{{ voicePct }}</b>
+        </label>
+      </div>
       <Transport
         :playing="playing"
         :can-prev="true"

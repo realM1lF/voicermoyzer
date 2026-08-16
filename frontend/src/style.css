@@ -792,6 +792,83 @@ button {
   padding: 0 16px 2px;
 }
 
+.faders {
+  display: grid;
+  gap: 8px;
+  padding: 8px 16px 2px;
+}
+
+.fader {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr 2.4rem;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.fader span,
+.fader b {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.fader span {
+  color: var(--dim);
+}
+
+.fader b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fader input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+}
+
+.fader input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.fader input[type='range']::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+  border: 0;
+}
+
+.fader input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 18px;
+  margin-top: -8px;
+  border: 0;
+  background: var(--ink);
+}
+
+.fader input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.fader input[type='range']:disabled {
+  opacity: 0.35;
+}
+
+.fader input[type='range']:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 @keyframes materialize {
   from {
     opacity: 0;

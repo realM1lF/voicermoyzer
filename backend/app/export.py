@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import subprocess
 from pathlib import Path
 
@@ -11,6 +12,17 @@ from . import store
 
 SR = 44100
 FADE = 0.02
+MIX_GAIN_MAX = 2.0
+
+
+def clamp_mix_gain(value: object) -> float:
+    try:
+        gain = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return 1.0
+    if not math.isfinite(gain):
+        return 1.0
+    return max(0.0, min(MIX_GAIN_MAX, gain))
 
 
 def _write_wav(path: Path, stereo: np.ndarray, sr: int = SR) -> None:
@@ -38,13 +50,20 @@ def _write_wav(path: Path, stereo: np.ndarray, sr: int = SR) -> None:
     tmp.replace(path)
 
 
-def mix_takes(project_id: str, project: dict) -> np.ndarray:
+def mix_takes(
+    project_id: str,
+    project: dict,
+    bed_gain: float = 1.0,
+    voice_gain: float = 1.0,
+) -> np.ndarray:
     beds = store.beds_clean_path(project_id)
     if not beds.exists():
         beds = store.beds_path(project_id)
     if not beds.exists():
         raise MediaError("Musikspur fehlt")
-    out = np.array(_f32_stereo(beds, SR), dtype=np.float32, copy=True)
+    bed_gain = clamp_mix_gain(bed_gain)
+    voice_gain = clamp_mix_gain(voice_gain)
+    out = np.array(_f32_stereo(beds, SR), dtype=np.float32, copy=True) * bed_gain
     n = len(out)
     fade = max(1, int(FADE * SR))
     for seg in project.get("segments") or []:
@@ -57,7 +76,7 @@ def mix_takes(project_id: str, project: dict) -> np.ndarray:
         start = int(float(seg.get("start") or 0) * SR)
         if start >= n:
             continue
-        gain = float(seg.get("takeGain") or 1)
+        gain = float(seg.get("takeGain") or 1) * voice_gain
         length = min(len(take), n - start)
         if length <= 0:
             continue
@@ -73,11 +92,16 @@ def mix_takes(project_id: str, project: dict) -> np.ndarray:
     return out
 
 
-def export_video(project_id: str, project: dict) -> Path:
+def export_video(
+    project_id: str,
+    project: dict,
+    bed_gain: float = 1.0,
+    voice_gain: float = 1.0,
+) -> Path:
     video = store.trimmed_path(project_id)
     if not video.exists():
         raise MediaError("Zuschnitt fehlt")
-    mix = mix_takes(project_id, project)
+    mix = mix_takes(project_id, project, bed_gain=bed_gain, voice_gain=voice_gain)
     mix_path = store.project_dir(project_id) / "export_mix.wav"
     dest = store.project_dir(project_id) / "export.mp4"
     _write_wav(mix_path, mix)

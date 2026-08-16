@@ -338,12 +338,16 @@ def get_stem(project_id: str, kind: str) -> FileResponse:
 
 
 @app.get("/api/projects/{project_id}/export")
-def get_export(project_id: str) -> FileResponse:
+def get_export(
+    project_id: str,
+    bedGain: float = 1.0,
+    voiceGain: float = 1.0,
+) -> FileResponse:
     project = _get(project_id)
     if project.get("status") != "ready" or not project.get("stems"):
         raise HTTPException(400, "Zuerst aufnehmen, dann holen")
     try:
-        path = export_video(project_id, project)
+        path = export_video(project_id, project, bed_gain=bedGain, voice_gain=voiceGain)
     except MediaError as exc:
         raise HTTPException(500, str(exc)) from exc
     name = "".join(ch if ch.isalnum() or ch in "-_" else "-" for ch in (project.get("name") or "clip"))

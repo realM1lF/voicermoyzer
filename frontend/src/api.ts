@@ -76,8 +76,16 @@ export function exportUrl(id: string): string {
   return `/api/projects/${id}/export`
 }
 
-export async function downloadExport(id: string, name: string): Promise<void> {
-  const res = await fetch(exportUrl(id))
+export async function downloadExport(
+  id: string,
+  name: string,
+  mix?: { bedGain?: number; voiceGain?: number },
+): Promise<void> {
+  const query = new URLSearchParams()
+  if (mix?.bedGain != null) query.set('bedGain', String(mix.bedGain))
+  if (mix?.voiceGain != null) query.set('voiceGain', String(mix.voiceGain))
+  const suffix = query.toString() ? `?${query}` : ''
+  const res = await fetch(`${exportUrl(id)}${suffix}`)
   if (!res.ok) {
     const text = await res.text()
     let msg = text.slice(0, 180) || res.statusText
