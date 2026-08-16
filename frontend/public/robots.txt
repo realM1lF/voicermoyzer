@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /en/studio
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /studio
+Disallow: /en/studio
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /studio
+Disallow: /en/studio
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /studio
+Disallow: /en/studio
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /studio
+Disallow: /en/studio
+Disallow: /api/
+
+Sitemap: https://example.com/sitemap.xml

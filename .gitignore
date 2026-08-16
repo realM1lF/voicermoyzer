@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+data/
+backend/.cache/
+.cache/
+.env
+*.egg-info/
+frontend/dist/
+backend/.venv/
+.superpowers/

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.com/</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/" />
+  </url>
+  <url>
+    <loc>https://example.com/en/</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/" />
+  </url>
+  <url>
+    <loc>https://example.com/impressum</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/impressum" />
+  </url>
+  <url>
+    <loc>https://example.com/en/imprint</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/impressum" />
+  </url>
+  <url>
+    <loc>https://example.com/datenschutz</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/datenschutz" />
+  </url>
+  <url>
+    <loc>https://example.com/en/privacy</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/datenschutz" />
+  </url>
+  <url>
+    <loc>https://example.com/lizenzen</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/lizenzen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/licenses" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/lizenzen" />
+  </url>
+  <url>
+    <loc>https://example.com/en/licenses</loc>
+    <lastmod>2026-08-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://example.com/lizenzen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/licenses" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/lizenzen" />
+  </url>
+</urlset>
