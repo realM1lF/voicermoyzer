@@ -31,3 +31,7 @@ Erstes Analysieren lädt das Whisper-Modell (einmal, ein paar hundert MB). Ohne 
 ## Daten
 
 Projekte liegen in `data/projects/`. Bleiben lokal.
+
+## Lizenz
+
+MIT. Siehe [LICENSE](LICENSE).

@@ -5,9 +5,7 @@ import { t } from '../i18n/ui'
 
 <template>
   <footer class="site-foot">
-    <nav :aria-label="t('legalNav')">
-      <a :href="pathFor(locale, 'impressum')">{{ t('impressum') }}</a>
-      <a :href="pathFor(locale, 'privacy')">{{ t('privacy') }}</a>
+    <nav :aria-label="t('licenses')">
       <a :href="pathFor(locale, 'licenses')">{{ t('licenses') }}</a>
     </nav>
   </footer>

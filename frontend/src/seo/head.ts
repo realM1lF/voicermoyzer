@@ -62,6 +62,7 @@ export function applySeoHead(page: SeoPage) {
   upsertMeta('property', 'og:title', page.ogTitle)
   upsertMeta('property', 'og:description', page.ogDescription)
   upsertMeta('property', 'og:url', here)
+  upsertMeta('property', 'og:site_name', 'Voicermoyzer')
   upsertMeta('name', 'twitter:card', 'summary')
 
   upsertJsonLd({
@@ -133,6 +134,7 @@ export function applyStudioHead(loc: Locale) {
   upsertMeta('property', 'og:locale', loc)
   upsertMeta('property', 'og:title', document.title)
   upsertMeta('property', 'og:url', here)
+  upsertMeta('property', 'og:site_name', 'Voicermoyzer')
   upsertMeta('name', 'twitter:card', 'summary')
   document.getElementById('seo-jsonld')?.remove()
 }
@@ -152,6 +154,7 @@ export function applyLegalHead(page: LegalPage, loc: Locale) {
   upsertMeta('property', 'og:title', page.title)
   upsertMeta('property', 'og:description', page.description)
   upsertMeta('property', 'og:url', here)
+  upsertMeta('property', 'og:site_name', 'Voicermoyzer')
   upsertMeta('name', 'twitter:card', 'summary')
   document.getElementById('seo-jsonld')?.remove()
 }

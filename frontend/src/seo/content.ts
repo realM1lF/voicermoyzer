@@ -28,7 +28,7 @@ export type SeoPage = {
  * On-page copy for the article under the booth.
  * Strings may contain <a href> for `/`, `/en/`, `#studio`, `#faq` only.
  * Canonical / hreflang / og:url: `absoluteUrl(page.path)` in `./site.ts`
- * (placeholder origin `https://example.com` until VITE_SITE_URL is set).
+ * (origin from `VITE_SITE_URL` or `location.origin`).
  * Render one h1 from `h1`. Wordmark is not a heading.
  * FAQ: `sections` h2 + `faqs` as h3. Answers must stay identical in schema.
  */

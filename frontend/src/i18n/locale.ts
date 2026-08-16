@@ -1,22 +1,18 @@
 import { ref } from 'vue'
 
 export type Locale = 'de' | 'en'
-export type LegalId = 'impressum' | 'privacy' | 'licenses'
+export type LegalId = 'licenses'
 export type Screen = 'home' | 'studio' | LegalId
 
 const PATHS: Record<Locale, Record<Screen, string>> = {
   de: {
     home: '/',
     studio: '/studio',
-    impressum: '/impressum',
-    privacy: '/datenschutz',
     licenses: '/lizenzen',
   },
   en: {
     home: '/en/',
     studio: '/en/studio',
-    impressum: '/en/imprint',
-    privacy: '/en/privacy',
     licenses: '/en/licenses',
   },
 }
@@ -24,10 +20,6 @@ const PATHS: Record<Locale, Record<Screen, string>> = {
 const FROM_PATH: Record<string, Screen> = {
   '/studio': 'studio',
   '/en/studio': 'studio',
-  '/impressum': 'impressum',
-  '/en/imprint': 'impressum',
-  '/datenschutz': 'privacy',
-  '/en/privacy': 'privacy',
   '/lizenzen': 'licenses',
   '/en/licenses': 'licenses',
 }
@@ -45,7 +37,7 @@ export function screenFromPath(pathname: string): Screen {
 }
 
 export function isLegal(next: Screen): next is LegalId {
-  return next === 'impressum' || next === 'privacy' || next === 'licenses'
+  return next === 'licenses'
 }
 
 export function pathFor(next: Locale, nextScreen: Screen): string {

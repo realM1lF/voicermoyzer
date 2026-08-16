@@ -76,9 +76,6 @@ const copy = {
     toStudio: 'Zum Studio',
     doneCount: '{n} fertig',
     clip: 'Clip',
-    legalNav: 'Rechtliches',
-    impressum: 'Impressum',
-    privacy: 'Datenschutz',
     licenses: 'Lizenzen',
   },
   en: {
@@ -156,9 +153,6 @@ const copy = {
     toStudio: 'To the studio',
     doneCount: '{n} done',
     clip: 'Clip',
-    legalNav: 'Legal',
-    impressum: 'Imprint',
-    privacy: 'Privacy',
     licenses: 'Licenses',
   },
 } as const

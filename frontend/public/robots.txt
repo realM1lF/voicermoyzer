@@ -27,5 +27,3 @@ Allow: /
 Disallow: /studio
 Disallow: /en/studio
 Disallow: /api/
-
-Sitemap: https://example.com/sitemap.xml
